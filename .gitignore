@@ -1,0 +1,7 @@
+# 로컬 검증 산출물 (배포 대상 아님)
+_verify/
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+*.swp

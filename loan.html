@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주택담보대출 DSR 계산기 2026 | 월 상환액·대출 한도 계산</title>
+<meta name="description" content="원리금균등·원금균등 월 상환액과 총 이자를 비교하고, 스트레스 DSR(수도권 3.0%p·지방 0.75%p)을 반영한 은행권 40%·2금융권 50% 기준 주담대 한도를 계산합니다.">
+<link rel="canonical" href="https://lov2hj.github.io/money-calc-hub/loan.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="머니계산소">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="주택담보대출 DSR 계산기 2026 | 월 상환액·한도">
+<meta property="og:description" content="스트레스 금리와 상환방식을 반영한 DSR·월 상환액·대출 한도 계산.">
+<meta property="og:url" content="https://lov2hj.github.io/money-calc-hub/loan.html">
+<meta property="og:image" content="https://lov2hj.github.io/money-calc-hub/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=localStorage.getItem('mch-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"주택담보대출 DSR·월 상환액 계산기",
+ "url":"https://lov2hj.github.io/money-calc-hub/loan.html",
+ "applicationCategory":"FinanceApplication",
+ "operatingSystem":"Any",
+ "browserRequirements":"Requires JavaScript",
+ "inLanguage":"ko-KR",
+ "isAccessibleForFree":true,
+ "description":"원리금균등·원금균등 상환액 비교와 스트레스 DSR을 반영한 주택담보대출 한도 계산기",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+ "publisher":{"@type":"Organization","name":"머니계산소","url":"https://lov2hj.github.io/money-calc-hub/about.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"BreadcrumbList",
+ "itemListElement":[
+  {"@type":"ListItem","position":1,"name":"홈","item":"https://lov2hj.github.io/money-calc-hub/"},
+  {"@type":"ListItem","position":2,"name":"주담대 DSR 계산기","item":"https://lov2hj.github.io/money-calc-hub/loan.html"}
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"FAQPage",
+ "mainEntity":[
+  {"@type":"Question","name":"DSR 40%는 무슨 뜻인가요?","acceptedAnswer":{"@type":"Answer","text":"DSR(총부채원리금상환비율)은 1년 동안 갚는 모든 가계대출의 원금과 이자를 연소득으로 나눈 비율입니다. 은행권은 40%, 2금융권은 50% 이내로 대출을 취급합니다. 연소득 6천만 원이면 연 원리금 2,400만 원, 월 200만 원이 상한입니다."}},
+  {"@type":"Question","name":"스트레스 금리는 실제로 내는 이자인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 스트레스 금리는 앞으로 금리가 오를 위험을 반영해 대출 한도를 계산할 때만 실제 금리에 더하는 가산금리입니다. 실제로 내는 이자는 대출 실행 금리 그대로입니다."}},
+  {"@type":"Question","name":"2026년 스트레스 금리는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 31일까지 수도권·규제지역 주택담보대출은 3.0%포인트, 지방 주택담보대출은 0.75%포인트를 적용합니다. 수도권 혼합형(5년 고정)은 2.4%포인트, 주기형은 1.2%포인트 수준입니다. 신용대출 등 기타대출은 1.5%포인트가 적용됩니다."}},
+  {"@type":"Question","name":"원리금균등과 원금균등 중 무엇이 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"원리금균등은 매달 상환액이 같아 생활비 계획이 쉽지만 총 이자가 많습니다. 원금균등은 초기 상환 부담이 크지만 원금이 빨리 줄어 총 이자가 적습니다. 총 이자만 보면 원금균등이 유리하고, 현금흐름이 빠듯하면 원리금균등이 안전합니다."}},
+  {"@type":"Question","name":"계산한 한도대로 대출이 나오나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 계산기는 DSR 규제만 반영한 참고치입니다. 실제 한도는 LTV, 주택가격별 총액 한도(수도권 15억 원 이하 6억 원 등), 신용점수, 소득 인정 범위, 금융회사 심사에 따라 더 낮아질 수 있습니다."}}
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">₩</span><span>머니계산소<small>2026 금융·세금 계산기</small></span></a>
+    <button class="icon-btn theme-compact" data-theme-toggle aria-label="다크 모드 전환">☾</button>
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">☰</button>
+    <nav class="nav" id="site-nav" aria-label="주요 계산기">
+      <a href="salary.html">연봉 실수령액</a>
+      <a href="yearend.html">연말정산</a>
+      <a href="loan.html" aria-current="page">DSR·대출</a>
+      <a href="fee.html">중개보수</a>
+      <a href="dividend.html">배당소득세</a>
+      <button class="icon-btn" data-theme-toggle aria-label="다크 모드 전환">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumb" aria-label="위치"><a href="index.html">홈</a><span class="sep">/</span><span>DSR·대출</span></nav>
+    <div class="page-head">
+      <span class="eyebrow"><span class="dot"></span>스트레스 DSR 3단계 · 2026</span>
+      <h1>주택담보대출 DSR 계산기</h1>
+      <p class="lead">연소득과 대출 조건을 넣으면 <strong>DSR(총부채원리금상환비율)</strong>, 월 상환액, 은행권 40% 기준 예상 한도를 한 번에 계산합니다. 원리금균등과 원금균등의 총 이자를 나란히 비교하고, 수도권 3.0%p·지방 0.75%p 스트레스 금리가 한도에 미치는 영향도 확인하세요.</p>
+      <div class="fact-row">
+        <span class="fact">은행권 DSR <b>40%</b></span>
+        <span class="fact">2금융권 <b>50%</b></span>
+        <span class="fact">수도권 스트레스 <b>+3.0%p</b></span>
+        <span class="fact">지방 <b>+0.75%p</b></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap calc" aria-label="DSR 계산">
+    <div class="calc-grid">
+      <form class="form-card" id="loan-form" novalidate>
+        <fieldset>
+          <legend>소득·대출</legend>
+          <div class="field">
+            <label for="loan-income">연소득 (세전)</label>
+            <div class="input-wrap has-suffix"><input id="loan-income" type="number" inputmode="numeric" min="0" max="100000" step="100" value="6000"><span class="input-suffix">만원</span></div>
+            <div class="chips">
+              <button class="chip" type="button" data-target="#loan-income" data-value="4000">4,000</button>
+              <button class="chip" type="button" data-target="#loan-income" data-value="6000">6,000</button>
+              <button class="chip" type="button" data-target="#loan-income" data-value="8000">8,000</button>
+              <button class="chip" type="button" data-target="#loan-income" data-value="10000">1억</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="loan-amount">대출금액</label>
+            <div class="input-wrap has-suffix"><input id="loan-amount" type="number" inputmode="numeric" min="0" max="300000" step="1000" value="30000"><span class="input-suffix">만원</span></div>
+            <div class="chips">
+              <button class="chip" type="button" data-target="#loan-amount" data-value="20000">2억</button>
+              <button class="chip" type="button" data-target="#loan-amount" data-value="30000">3억</button>
+              <button class="chip" type="button" data-target="#loan-amount" data-value="50000">5억</button>
+              <button class="chip" type="button" data-target="#loan-amount" data-value="60000">6억</button>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="loan-rate">대출 금리 (연)</label>
+              <div class="input-wrap has-suffix"><input id="loan-rate" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="4.9"><span class="input-suffix">%</span></div>
+            </div>
+            <div class="field">
+              <label for="loan-term">기간</label>
+              <select id="loan-term">
+                <option value="10">10년</option>
+                <option value="15">15년</option>
+                <option value="20">20년</option>
+                <option value="25">25년</option>
+                <option value="30" selected>30년</option>
+                <option value="35">35년</option>
+                <option value="40">40년</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="loan-method">상환 방식</label>
+            <select id="loan-method">
+              <option value="equal" selected>원리금균등 (매달 같은 금액)</option>
+              <option value="principal">원금균등 (원금을 매달 같은 금액)</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>기존 부채·규제</legend>
+          <div class="field">
+            <label for="loan-other">기존 대출 월 원리금</label>
+            <div class="input-wrap has-suffix"><input id="loan-other" type="number" inputmode="numeric" min="0" max="10000" step="10" value="0"><span class="input-suffix">만원</span></div>
+            <span class="hint">신용대출·자동차 할부 등 다른 대출의 월 상환액. DSR에 합산됩니다.</span>
+          </div>
+          <div class="field">
+            <label for="loan-stress">스트레스 금리</label>
+            <select id="loan-stress">
+              <option value="3.0" selected>수도권·규제지역 변동형 +3.00%p</option>
+              <option value="2.4">수도권 혼합형(5년 고정) +2.40%p</option>
+              <option value="1.2">수도권 주기형 +1.20%p</option>
+              <option value="0.75">지방 변동형 +0.75%p</option>
+              <option value="0.45">지방 혼합형 +0.45%p</option>
+              <option value="1.5">신용대출·기타 +1.50%p</option>
+              <option value="0">미적용 (참고용)</option>
+            </select>
+            <span class="hint">2026년 12월 31일까지 적용. 한도 계산에만 쓰이고 실제 이자에는 더해지지 않습니다.</span>
+          </div>
+        </fieldset>
+        <div class="callout">
+          <span class="ci" aria-hidden="true">i</span>
+          <p style="margin:0">LTV·주택가격별 총액 한도·신용점수는 반영하지 않은 DSR 기준 참고치입니다.</p>
+        </div>
+      </form>
+
+      <div class="result-card-wrap">
+        <section class="result-card" id="result" aria-live="polite" aria-label="계산 결과">
+          <div class="result-top">
+            <span class="result-kicker">DSR</span>
+            <span class="result-badge" id="out-badge">계산 중</span>
+          </div>
+          <p class="result-label">총부채원리금상환비율 (스트레스 금리 반영)</p>
+          <div class="result-main"><span id="out-dsr" data-value="0">0.0</span><span class="unit">%</span></div>
+          <p class="result-sub">월 상환액(실제) <b id="out-pay">0원</b> · 실제 연 원리금 <b id="out-annual">0원</b></p>
+          <div class="result-rows">
+            <div class="rrow"><span class="k">연소득</span><span class="v" id="out-income">0원</span></div>
+            <div class="rrow"><span class="k">DSR 산정 연 원리금 (스트레스)</span><span class="v" id="out-annual-stress">0원</span></div>
+            <div class="rrow"><span class="k">주담대 월 상환액 (1년차)</span><span class="v" id="out-pay-2">0원</span></div>
+            <div class="rrow"><span class="k">기존 대출 월 원리금</span><span class="v" id="out-other">0원</span></div>
+            <div class="rrow"><span class="k">DSR (스트레스 미적용)</span><span class="v" id="out-dsr-nostress">0%</span></div>
+            <div class="rrow"><span class="k">예상 한도 (은행 40%)</span><span class="v pos" id="out-limit40">0원</span></div>
+            <div class="rrow"><span class="k">예상 한도 (2금융 50%)</span><span class="v" id="out-limit50">0원</span></div>
+            <div class="rrow"><span class="k">스트레스 없을 때 한도</span><span class="v" id="out-limit-nostress">0원</span></div>
+          </div>
+          <div class="result-actions">
+            <button class="btn ghost" type="button" data-copy="#result">결과 복사</button>
+            <a class="btn ghost" href="salary.html">소득 구간 확인</a>
+          </div>
+          <p class="result-foot">DSR은 연간 원리금 상환액 ÷ 연소득입니다. 실제 대출 가능 여부와 한도는 금융회사 심사에서 결정됩니다.</p>
+        </section>
+
+        <section class="panel" style="margin-top:16px">
+          <h3 style="font-size:16px;margin-bottom:12px">상환 방식 비교</h3>
+          <div class="table-wrap">
+            <table style="min-width:0">
+              <thead><tr><th>항목</th><th class="num">원리금균등</th><th class="num">원금균등</th></tr></thead>
+              <tbody>
+                <tr><td>월 상환액</td><td class="num" id="cmp-eq-pay">—</td><td class="num" id="cmp-pr-first">—</td></tr>
+                <tr><td>1년차 원리금</td><td class="num" id="cmp-eq-year">—</td><td class="num" id="cmp-pr-year">—</td></tr>
+                <tr><td>총 이자</td><td class="num" id="cmp-eq-int">—</td><td class="num" id="cmp-pr-int">—</td></tr>
+                <tr><td>총 상환액</td><td class="num" id="cmp-eq-total">—</td><td class="num" id="cmp-pr-total">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note" id="cmp-note" style="margin:10px 0 0">원금균등의 월 상환액은 첫 달 기준입니다.</p>
+          <div class="bars" id="out-bars" style="margin-top:14px"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap prose" aria-labelledby="dsr-title">
+    <div class="section-head">
+      <span class="eyebrow">HOW</span>
+      <h2 id="dsr-title">DSR은 ‘빌리는 돈’이 아니라 ‘갚는 돈’의 한도입니다</h2>
+      <p>DSR 40%는 연봉의 40%를 빌려준다는 뜻이 아닙니다. 1년에 갚는 원금과 이자가 연소득의 40%를 넘지 않게 한다는 규칙입니다.</p>
+    </div>
+    <div class="grid-3">
+      <div class="mini"><div class="mk">1단계</div><div class="mv" style="font-size:16px">연소득 × 40%</div><div class="ms">은행권 기준. 2금융권은 50%까지 가능합니다.</div></div>
+      <div class="mini"><div class="mk">2단계</div><div class="mv" style="font-size:16px">기존 대출 차감</div><div class="ms">신용대출·마이너스통장·자동차 할부의 연 원리금을 먼저 뺍니다.</div></div>
+      <div class="mini"><div class="mk">3단계</div><div class="mv" style="font-size:16px">스트레스 금리로 역산</div><div class="ms">남은 금액을 금리·만기로 원금으로 되돌립니다. 이때 가산금리가 붙습니다.</div></div>
+    </div>
+    <div class="table-wrap" style="margin-top:16px">
+      <table>
+        <caption>2026년 7월~12월 적용 스트레스 금리 (금융위원회·은행연합회)</caption>
+        <thead><tr><th>대출 유형</th><th class="num">적용 스트레스 금리</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>수도권·규제지역 주담대 변동형</td><td class="num">3.00%p</td><td>2025.10.16부터 하한 3.0%</td></tr>
+          <tr><td>수도권 혼합형(5년 고정)</td><td class="num">2.40%p</td><td>30년 만기 기준</td></tr>
+          <tr><td>수도권 주기형</td><td class="num">1.20%p</td><td>금리변동주기 5년</td></tr>
+          <tr><td>지방 주담대 변동형</td><td class="num">0.75%p</td><td>2026.12.31까지 2단계 비율</td></tr>
+          <tr><td>지방 혼합형 / 주기형</td><td class="num">0.45%p / 0.225%p</td><td>2단계 비율</td></tr>
+          <tr><td>신용대출·기타대출</td><td class="num">1.50%p</td><td>신용대출은 잔액 1억 원 초과 시</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <span class="ci" aria-hidden="true">!</span>
+      <p><strong>한도는 세 가지가 함께 결정합니다</strong> — ① DSR(이 계산기), ② LTV(담보가치 대비 대출 비율), ③ 주택가격별 총액 한도(수도권 15억 원 이하 6억 원, 25억 원 이하 4억 원, 초과 2억 원). 셋 중 가장 낮은 값이 실제 한도가 됩니다.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ad-slot" aria-label="광고 영역"><span>AD · 광고 영역 (애드센스 승인 후 코드 삽입)</span></div></div>
+
+  <section class="section wrap" aria-labelledby="faq-title">
+    <div class="section-head"><span class="eyebrow">FAQ</span><h2 id="faq-title">DSR·대출 한도 자주 묻는 질문</h2></div>
+    <div class="faq">
+      <details open>
+        <summary><span class="q">Q.</span>DSR 40%는 무슨 뜻인가요?</summary>
+        <div class="a"><p>DSR(총부채원리금상환비율)은 1년 동안 갚는 모든 가계대출의 원금과 이자를 연소득으로 나눈 비율입니다. 은행권은 40%, 2금융권은 50% 이내로 대출을 취급합니다. 연소득 6천만 원이면 연 원리금 2,400만 원, 월 200만 원이 상한입니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q.</span>스트레스 금리는 실제로 내는 이자인가요?</summary>
+        <div class="a"><p>아닙니다. 스트레스 금리는 앞으로 금리가 오를 위험을 반영해 <strong>대출 한도를 계산할 때만</strong> 실제 금리에 더하는 가산금리입니다. 실제로 내는 이자는 대출 실행 금리 그대로입니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q.</span>2026년 스트레스 금리는 얼마인가요?</summary>
+        <div class="a"><p>2026년 12월 31일까지 수도권·규제지역 주택담보대출은 <strong>3.0%포인트</strong>, 지방 주택담보대출은 <strong>0.75%포인트</strong>를 적용합니다. 수도권 혼합형(5년 고정)은 2.4%포인트, 주기형은 1.2%포인트 수준입니다. 신용대출 등 기타대출은 1.5%포인트가 적용됩니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q.</span>원리금균등과 원금균등 중 무엇이 유리한가요?</summary>
+        <div class="a"><p>원리금균등은 매달 상환액이 같아 생활비 계획이 쉽지만 총 이자가 많습니다. 원금균등은 초기 상환 부담이 크지만 원금이 빨리 줄어 총 이자가 적습니다. 총 이자만 보면 원금균등이 유리하고, 현금흐름이 빠듯하면 원리금균등이 안전합니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q.</span>계산한 한도대로 대출이 나오나요?</summary>
+        <div class="a"><p>아닙니다. 계산기는 DSR 규제만 반영한 참고치입니다. 실제 한도는 LTV, 주택가격별 총액 한도(수도권 15억 원 이하 6억 원 등), 신용점수, 소득 인정 범위, 금융회사 심사에 따라 더 낮아질 수 있습니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>다른 계산기</h2>
+    <div class="related">
+      <a class="rel" href="salary.html">연봉 실수령액<small>대출 심사 소득 확인</small></a>
+      <a class="rel" href="yearend.html">연말정산<small>자녀·카드 공제</small></a>
+      <a class="rel" href="fee.html">전월세 중개보수<small>이사 비용</small></a>
+      <a class="rel" href="dividend.html">배당소득세<small>금융소득 종합과세</small></a>
+    </div>
+    <div class="blog-box" style="margin-top:16px">
+      <span class="bb-icon" aria-hidden="true">N</span>
+      <div style="flex:1;min-width:220px">
+        <h4>네이버 블로그: 2026 주담대 한도, 스트레스 DSR로 계산하는 법 <span class="soon">준비 중</span></h4>
+        <p>연봉별 한도 표와 수도권·지방 차이를 사례로 정리해 연결할 예정입니다.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:10px"><span class="brand-mark">₩</span><span>머니계산소<small>2026 금융·세금 계산기</small></span></a>
+        <p>2026년 기준 세법·고시를 반영한 무료 금융·세금 계산기입니다. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <div class="footer-links">
+          <a href="salary.html">연봉 실수령액</a>
+          <a href="yearend.html">연말정산 자녀·카드</a>
+          <a href="loan.html">주담대 DSR</a>
+          <a href="fee.html">전월세 중개보수</a>
+          <a href="dividend.html">배당소득세</a>
+        </div>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <div class="footer-links">
+          <a href="about.html">사이트 소개·계산 기준</a>
+          <a href="about.html#disclaimer">면책 고지</a>
+          <a href="privacy.html">개인정보처리방침</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 머니계산소</span>
+      <span>기준일 2026-11-29 · 참고용 계산 결과이며 법적·세무적 효력이 없습니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/calc-core.js" defer></script>
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/page-loan.js" defer></script>
+</body>
+</html>
