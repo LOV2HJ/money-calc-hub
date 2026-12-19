@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026 연말정산 계산기 | 자녀세액공제·신용카드 소득공제 시뮬레이터</title>
-<meta name="description" content="2026년 귀속 연말정산을 미리 계산해 보세요. 자녀세액공제(2026년 9세 기준, 2017년생 제외)와 출산·입양 공제, 신용카드 15%·체크카드 30% 소득공제 및 자녀 수별 한도를 반영합니다.">
+<meta name="description" content="2026년 귀속 연말정산을 미리 계산해 보세요. 자녀세액공제(2026년 9세 기준, 2017년생 제외), 신용카드 15%·체크카드 30% 소득공제, 보육수당 비과세·월세·예체능 학원비·고향사랑기부금과 표준세액공제 택일까지 반영합니다.">
 <link rel="canonical" href="https://lov2hj.github.io/money-calc-hub/yearend.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="머니계산소">
@@ -19,6 +19,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
+<style>
+/* 2026-12-20: 자녀 행 아래 예체능 학원비 입력 줄 */
+.child-arts-wrap{grid-column:1 / -1;display:flex;align-items:center;gap:8px;margin:-2px 0 2px}
+.child-arts-lb{font-size:12px;color:var(--muted);white-space:nowrap}
+.child-arts-wrap .child-input{flex:0 1 150px;min-width:110px}
+.child-arts-wrap .child-input input{padding:7px 40px 7px 10px;font-size:13.5px;border-radius:9px}
+.child-arts-wrap .input-suffix{right:10px;font-size:12px}
+.child-arts-hint{font-size:11.5px;color:var(--muted);line-height:1.35}
+</style>
 <script>try{var t=localStorage.getItem('mch-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -56,7 +65,9 @@
   {"@type":"Question","name":"신용카드 소득공제는 얼마부터 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"연간 신용카드·체크카드·현금영수증 사용액 합계가 총급여의 25%를 넘어야 그 초과분부터 공제됩니다. 공제율은 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%입니다. 공제율이 낮은 신용카드 사용분부터 25% 문턱을 채우는 방식으로 계산합니다."}},
   {"@type":"Question","name":"2026년 카드 소득공제 한도는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 1월 1일 이후 사용분부터 총급여 7천만 원 이하이면 기본 300만 원, 자녀 등 1명이면 350만 원, 2명 이상이면 400만 원입니다. 총급여 7천만 원 초과는 각각 250만·275만·300만 원입니다. 전통시장·대중교통 사용분은 추가 한도(7천만 원 이하 300만 원, 초과 200만 원)로 더 공제될 수 있습니다."}},
   {"@type":"Question","name":"계산기의 결정세액과 실제 환급액은 같은가요?","acceptedAnswer":{"@type":"Answer","text":"결정세액은 한 해 동안 내야 할 세금의 추정치이고, 환급액은 여기서 회사가 매달 원천징수한 세금을 뺀 값입니다. 원천징수액은 간이세액표와 부양가족 신고에 따라 달라지므로, 이 계산기는 결정세액을 기준으로 절세 효과를 비교하는 용도로 보세요."}},
-  {"@type":"Question","name":"연금저축·IRP 납입액도 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 연금계좌 세액공제는 총급여 5,500만 원 이하 15%, 초과 12%를 적용하며, 계산기는 납입액을 연금저축·IRP 합산 900만 원 한도까지 반영합니다. 실제 한도는 연금저축 600만 원과 IRP 등 300만 원으로 나뉘어 적용될 수 있습니다."}}
+  {"@type":"Question","name":"연금저축·IRP 납입액도 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 연금계좌 세액공제는 총급여 5,500만 원 이하 15%, 초과 12%를 적용하며, 계산기는 납입액을 연금저축·IRP 합산 900만 원 한도까지 반영합니다. 실제 한도는 연금저축 600만 원과 IRP 등 300만 원으로 나뉘어 적용될 수 있습니다."}},
+  {"@type":"Question","name":"보육수당·월세·예체능 학원비·고향사랑기부금도 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 2026년 귀속 기준으로 ① 보육수당은 6세 이하 자녀 1명당 월 20만 원까지 비과세로 총급여에서 차감하고, ② 월세 세액공제는 총급여 5,500만 원 이하 17%·8,000만 원 이하 15%, 연 1,000만 원 한도로 계산합니다. ③ 9세 미만(초1~2 포함) 자녀의 예체능 학원·체육시설 수강료는 1명당 연 300만 원 한도 15%, ④ 고향사랑기부금은 10만 원 이하 100/110, 10~20만 원 40%, 20만 원 초과 15%를 산출세액 한도에서 공제합니다."}},
+  {"@type":"Question","name":"표준세액공제 13만 원은 언제 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"건강·장기요양·고용보험료의 특별소득공제, 교육비·의료비 등 특별세액공제, 월세액 세액공제를 신청하지 않는 경우에만 받는 택일 공제입니다(소득세법 제59조의4 제9항). 계산기는 두 방식의 결정세액을 모두 계산해 유리한 쪽을 자동으로 고릅니다. 국민연금(연금보험료공제), 신용카드 소득공제, 자녀세액공제, 연금계좌 세액공제, 고향사랑기부금 세액공제는 두 방식 모두에 적용됩니다."}}
  ]
 }
 </script>
@@ -90,7 +101,7 @@
         <span class="fact">자녀 1명 <b>25만 원</b></span>
         <span class="fact">카드 신용 <b>15%</b> · 체크 <b>30%</b></span>
         <span class="fact">기본 한도 <b>300~400만 원</b></span>
-        <span class="fact">기준일 <b>2026-11-29</b></span>
+        <span class="fact">기준일 <b>2026-12-20</b></span>
       </div>
     </div>
   </div>
@@ -98,10 +109,14 @@
   <section class="wrap calc" aria-label="연말정산 계산">
     <div class="calc-grid">
       <form class="form-card" id="yearend-form" novalidate>
+        <div class="callout" id="out-prefill-note" style="display:none">
+          <span class="ci" aria-hidden="true">i</span>
+          <p style="margin:0">사례 페이지에서 넘어온 조건을 불러왔습니다. 값을 바꾸면 바로 다시 계산됩니다.</p>
+        </div>
         <fieldset>
           <legend>소득·가족</legend>
           <div class="field">
-            <label for="ye-gross">총급여 (비과세 제외, 연간)</label>
+            <label for="ye-gross">연간 급여 총액 (비과세 포함)</label>
             <div class="input-wrap has-suffix">
               <input id="ye-gross" type="number" inputmode="numeric" min="0" max="200000" step="100" value="5000">
               <span class="input-suffix">만원</span>
@@ -112,7 +127,7 @@
               <button class="chip" type="button" data-target="#ye-gross" data-value="7000">7,000</button>
               <button class="chip" type="button" data-target="#ye-gross" data-value="10000">1억</button>
             </div>
-            <span class="hint">식대 등 비과세 소득을 뺀 과세 대상 총급여입니다.</span>
+            <span class="hint">회사가 지급한 연간 급여 총액을 적고, 아래 ‘2026년 추가 공제’에서 보육수당을 입력하면 비과세 한도만큼 자동으로 빼서 계산합니다.</span>
           </div>
           <div class="field">
             <label for="ye-family">부양가족 수 (본인 포함)</label>
@@ -136,6 +151,7 @@
                 </div>
                 <span class="child-badge" data-badge>공제대상</span>
                 <button class="icon-btn child-del" type="button" aria-label="자녀 1 삭제">✕</button>
+                <div class="child-arts-wrap"><span class="child-arts-lb">예체능 학원비(연)</span><div class="child-input"><input class="child-arts" type="number" inputmode="numeric" min="0" max="5000" step="10" value="" aria-label="자녀 1 예체능 학원비 연간 만원"><span class="input-suffix">만원</span></div><span class="child-arts-hint"></span></div>
               </div>
               <div class="child-row">
                 <div class="child-input">
@@ -144,10 +160,11 @@
                 </div>
                 <span class="child-badge" data-badge>공제대상</span>
                 <button class="icon-btn child-del" type="button" aria-label="자녀 2 삭제">✕</button>
+                <div class="child-arts-wrap"><span class="child-arts-lb">예체능 학원비(연)</span><div class="child-input"><input class="child-arts" type="number" inputmode="numeric" min="0" max="5000" step="10" value="" aria-label="자녀 2 예체능 학원비 연간 만원"><span class="input-suffix">만원</span></div><span class="child-arts-hint"></span></div>
               </div>
             </div>
             <button class="btn" type="button" id="add-child" style="margin-top:8px;padding:7px 12px;font-size:13px">+ 자녀 추가</button>
-            <span class="hint">2026년 귀속은 <strong>9세 이상 20세 이하</strong>가 대상이며, <strong>2017년생은 제외</strong>됩니다. 2026년 출생아는 출산 공제만 적용됩니다.</span>
+            <span class="hint">2026년 귀속은 <strong>9세 이상 20세 이하</strong>가 대상이며, <strong>2017년생은 제외</strong>됩니다. 2026년 출생아는 출산 공제만 적용됩니다. 둘째 줄 예체능 학원비는 <strong>9세 미만(초1~2 포함)</strong> 자녀만 1명당 연 300만 원 한도(15%)로 공제됩니다.</span>
           </div>
         </fieldset>
 
@@ -182,9 +199,28 @@
             <span class="hint">총급여 5,500만 원 이하 15%, 초과 12%. 합산 900만 원 한도로 반영합니다.</span>
           </div>
         </fieldset>
+
+        <fieldset>
+          <legend>2026년 추가 공제</legend>
+          <div class="field">
+            <label for="ye-childcare">보육수당 (월)</label>
+            <div class="input-wrap has-suffix"><input id="ye-childcare" type="number" inputmode="numeric" min="0" max="500" step="5" value="0"><span class="input-suffix">만원</span></div>
+            <span class="hint">회사가 지급하는 보육수당 월액. 6세 이하(2020년생 이후) 자녀 1명당 월 20만 원까지 비과세 — 총급여에서 차감합니다(소득세법 §12 3호 머목 2).</span>
+          </div>
+          <div class="field">
+            <label for="ye-rent">월세액 (월)</label>
+            <div class="input-wrap has-suffix"><input id="ye-rent" type="number" inputmode="numeric" min="0" max="500" step="5" value="0"><span class="input-suffix">만원</span></div>
+            <span class="hint">무주택 세대주, 전용 85㎡ 이하 또는 기준시가 4억 원 이하 주택, 총급여 8천만 원 이하이면 17%(5,500만 원 이하)·15%, 연 1,000만 원 한도. 요건을 충족한다고 보고 계산합니다(조특법 §95의2).</span>
+          </div>
+          <div class="field">
+            <label for="ye-hometown">고향사랑기부금 (연)</label>
+            <div class="input-wrap has-suffix"><input id="ye-hometown" type="number" inputmode="numeric" min="0" max="2000" step="10" value="0"><span class="input-suffix">만원</span></div>
+            <span class="hint">10만 원 이하 100/110, 10만~20만 원 40%, 20만 원 초과 15%. 산출세액을 한도로 하며 표준세액공제와 함께 받을 수 있습니다(조특법 §58).</span>
+          </div>
+        </fieldset>
         <div class="callout">
           <span class="ci" aria-hidden="true">i</span>
-          <p style="margin:0">4대보험료는 2026년 요율로 자동 추정해 보험료공제에 반영합니다. 의료비·교육비·기부금·월세 공제는 포함하지 않습니다.</p>
+          <p style="margin:0">국민연금(연금보험료공제)과 건강·장기요양·고용보험료(특별소득공제), 특별세액공제(교육비·월세), 표준세액공제 13만 원은 <strong>택일</strong> 구조에 따라 유리한 쪽을 자동으로 고릅니다(소득세법 §59의4 ⑨). 의료비·보장성보험료·일반기부금은 포함하지 않습니다.</p>
         </div>
       </form>
 
@@ -198,15 +234,20 @@
           <div class="result-main"><span id="out-final-tax" data-value="0">0</span><span class="unit">원</span></div>
           <p class="result-sub">월 환산 <b id="out-final-month">0원</b> · 지방소득세 <b id="out-local">0원</b> · 실효세율 <b id="out-eff-rate">0%</b></p>
           <div class="result-rows">
+            <div class="rrow"><span class="k">보육수당 비과세 차감</span><span class="v" id="out-childcare">0원</span></div>
             <div class="rrow"><span class="k">과세표준</span><span class="v" id="out-tax-base">0원</span></div>
             <div class="rrow"><span class="k">산출세액</span><span class="v" id="out-calc-tax">0원</span></div>
             <div class="rrow"><span class="k">자녀세액공제 <span id="out-child-note" class="note"></span></span><span class="v pos" id="out-child-credit">0원</span></div>
             <div class="rrow"><span class="k">근로소득세액공제</span><span class="v pos" id="out-earned-credit">0원</span></div>
             <div class="rrow"><span class="k">표준세액공제</span><span class="v pos" id="out-std-credit">0원</span></div>
+            <div class="rrow"><span class="k">교육비 세액공제 <span class="note">예체능</span></span><span class="v pos" id="out-edu-credit">0원</span></div>
+            <div class="rrow"><span class="k">월세 세액공제</span><span class="v pos" id="out-rent-credit">0원</span></div>
+            <div class="rrow"><span class="k">고향사랑기부금 세액공제</span><span class="v pos" id="out-home-credit">0원</span></div>
             <div class="rrow"><span class="k">연금계좌 세액공제</span><span class="v pos" id="out-pension-credit">0원</span></div>
             <div class="rrow"><span class="k">카드 소득공제</span><span class="v" id="out-card-ded">0원</span></div>
             <div class="rrow total"><span class="k">결정세액</span><span class="v" id="out-final-tax-2">0원</span></div>
           </div>
+          <p class="note" id="out-strategy-note" style="margin-top:10px"></p>
           <div class="result-actions">
             <button class="btn ghost" type="button" data-copy="#result">결과 복사</button>
             <a class="btn ghost" href="salary.html">실수령액 계산</a>
@@ -304,6 +345,14 @@
         <summary><span class="q">Q.</span>연금저축·IRP 납입액도 반영되나요?</summary>
         <div class="a"><p>네. 연금계좌 세액공제는 총급여 5,500만 원 이하 15%, 초과 12%를 적용하며, 계산기는 납입액을 연금저축·IRP 합산 900만 원 한도까지 반영합니다. 실제 한도는 연금저축 600만 원과 IRP 등 300만 원으로 나뉘어 적용될 수 있습니다.</p></div>
       </details>
+      <details>
+        <summary><span class="q">Q.</span>보육수당·월세·예체능 학원비·고향사랑기부금도 계산되나요?</summary>
+        <div class="a"><p>네. 2026년 귀속 기준으로 ① 보육수당은 6세 이하 자녀 1명당 월 20만 원까지 비과세로 총급여에서 차감하고, ② 월세 세액공제는 총급여 5,500만 원 이하 17%·8,000만 원 이하 15%, 연 1,000만 원 한도로 계산합니다. ③ 9세 미만(초1~2 포함) 자녀의 예체능 학원·체육시설 수강료는 1명당 연 300만 원 한도 15%, ④ 고향사랑기부금은 10만 원 이하 100/110, 10~20만 원 40%, 20만 원 초과 15%를 산출세액 한도에서 공제합니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q.</span>표준세액공제 13만 원은 언제 받을 수 있나요?</summary>
+        <div class="a"><p>건강·장기요양·고용보험료의 특별소득공제, 교육비·의료비 등 특별세액공제, 월세액 세액공제를 신청하지 않는 경우에만 받는 택일 공제입니다(소득세법 제59조의4 제9항). 계산기는 두 방식의 결정세액을 모두 계산해 유리한 쪽을 자동으로 고릅니다. 국민연금(연금보험료공제), 신용카드 소득공제, 자녀세액공제, 연금계좌 세액공제, 고향사랑기부금 세액공제는 두 방식 모두에 적용됩니다.</p></div>
+      </details>
     </div>
   </section>
 
@@ -353,7 +402,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> 머니계산소</span>
-      <span>기준일 2026-11-29 · 참고용 계산 결과이며 법적·세무적 효력이 없습니다.</span>
+      <span>기준일 2026-12-20 · 참고용 계산 결과이며 법적·세무적 효력이 없습니다.</span>
     </div>
   </div>
 </footer>

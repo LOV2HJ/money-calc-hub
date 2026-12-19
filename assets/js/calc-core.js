@@ -157,6 +157,57 @@
     return { credit: base * rate, rate: rate, base: base };
   };
 
+  /* ---------- 보육수당 비과세 (소득세법 §12 3호 머목 2, 2026년: 자녀 1명당 월 20만 원) ---------- */
+  MCH.childcareExemption = function (monthlyPaid, under6Count) {
+    var paid = Math.max(0, monthlyPaid || 0);
+    var n = Math.max(0, Math.floor(under6Count || 0));
+    var limitMonthly = 200000 * n;
+    var exemptMonthly = Math.min(paid, limitMonthly);
+    return { exempt: exemptMonthly * 12, limitMonthly: limitMonthly, exemptMonthly: exemptMonthly, under6: n };
+  };
+
+  /* ---------- 교육비 세액공제 — 예체능 학원·체육시설 (소득세법 §59의4 ③ 1호 마목, 2026 신설) ----------
+     2026년 지출분부터 초등 1~2학년 또는 9세 미만(취학 전 포함) 자녀가 대상. 자녀 1명당 연 300만 원 한도, 15%. */
+  MCH.educationCredit = function (entries) {
+    var base = 0;
+    var per = [];
+    (entries || []).forEach(function (e) {
+      var by = parseInt(e.birthYear, 10);
+      var age = 2026 - by;
+      var ok = by > 0 && age >= 0 && age < 9;
+      var counted = ok ? Math.max(0, e.arts || 0) : 0;
+      var capped = Math.min(counted, 3000000);
+      base += capped;
+      per.push({ birthYear: by, age: age, eligible: ok, counted: counted, base: capped });
+    });
+    return { credit: Math.floor(base * 0.15 + 1e-9), base: base, rate: 0.15, per: per };
+  };
+
+  /* ---------- 월세 세액공제 (조특법 §95의2, 2026년) ----------
+     총급여 5,500만 원 이하 17%, 8,000만 원 이하 15%, 연 1,000만 원 한도.
+     무주택 세대주 · 국민주택규모(85㎡ 이하) 또는 기준시가 4억 원 이하 주택 요건은 충족한다고 보고 계산한다. */
+  MCH.RENT = { limit: 10000000, rateLow: 0.17, rateMid: 0.15, grossLow: 55000000, grossMax: 80000000 };
+  MCH.rentCredit = function (annualRent, gross) {
+    var rent = Math.max(0, annualRent || 0);
+    if (rent <= 0) return { credit: 0, rate: 0, base: 0, reason: 'none' };
+    if (gross > MCH.RENT.grossMax) return { credit: 0, rate: 0, base: 0, reason: 'over_income' };
+    var rate = gross <= MCH.RENT.grossLow ? MCH.RENT.rateLow : MCH.RENT.rateMid;
+    var base = Math.min(rent, MCH.RENT.limit);
+    return { credit: Math.floor(base * rate + 1e-9), rate: rate, base: base, reason: 'ok' };
+  };
+
+  /* ---------- 고향사랑기부금 세액공제 (조특법 §58 ①, 2026년 기부분: 10만~20만 원 40%) ---------- */
+  MCH.hometownCredit = function (amount) {
+    var a = Math.max(0, Math.min(Number(amount) || 0, 20000000));
+    if (a <= 0) return { credit: 0, amount: 0 };
+    var credit = Math.min(a, 100000) * 100 / 110;
+    if (a > 100000) {
+      var over = a - 100000;
+      credit += Math.min(over, 100000) * 0.40 + Math.max(0, over - 100000) * 0.15;
+    }
+    return { credit: Math.floor(credit + 1e-9), amount: a };
+  };
+
   /* ---------- 주담대 상환 ---------- */
   MCH.paymentEqual = function (P, annualRate, months) {
     if (P <= 0 || months <= 0) return 0;
